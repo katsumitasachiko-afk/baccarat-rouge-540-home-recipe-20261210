@@ -38,7 +38,6 @@ function publishRecipe() {
   } finally {
     process.umask(previousMask);
   }
-  chmodSync(destination, 0o755);
 
   const entryPath = join(destination, "entry.txt");
   writeFileSync(entryPath, recipeBytes, { mode: 0o644 });
